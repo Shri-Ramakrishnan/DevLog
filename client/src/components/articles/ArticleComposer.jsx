@@ -71,12 +71,7 @@ const ArticleComposer = ({ initialArticle, onSubmit, isSaving }) => {
                 className="input"
                 onChange={(event) => setCoverImage(event.target.files?.[0] || null)}
               />
-              <input
-                className="input mt-3"
-                placeholder="Or paste a cover image URL"
-                value={coverImageUrl}
-                onChange={(event) => setCoverImageUrl(event.target.value)}
-              />
+             
               {initialArticle?.coverImage?.url ? (
                 <img
                   src={initialArticle.coverImage.url}
@@ -99,7 +94,6 @@ const ArticleComposer = ({ initialArticle, onSubmit, isSaving }) => {
                 value={status}
                 onChange={(event) => setStatus(event.target.value)}
               >
-                <option value="draft">Draft</option>
                 <option value="published">Published</option>
               </select>
             </div>

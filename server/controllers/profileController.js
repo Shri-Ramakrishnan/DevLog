@@ -3,7 +3,7 @@ import Bookmark from "../models/Bookmark.js";
 import Follow from "../models/Follow.js";
 import User from "../models/User.js";
 import asyncHandler from "../utils/asyncHandler.js";
-import { uploadToCloudinary } from "../utils/cloudinary.js";
+import { storeImageAsset } from "../utils/imageStorage.js";
 
 const attachProfileCounts = async (user, viewerId) => {
   const [followersCount, followingCount, articlesCount, isFollowing] = await Promise.all([
@@ -76,12 +76,8 @@ export const updateProfile = asyncHandler(async (req, res) => {
     req.user.bio = bio;
   }
 
-  if (req.file && process.env.CLOUDINARY_CLOUD_NAME) {
-    const uploaded = await uploadToCloudinary(req.file.buffer, "devlog/avatars");
-    req.user.avatar = {
-      url: uploaded.secure_url,
-      publicId: uploaded.public_id,
-    };
+  if (req.file) {
+    req.user.avatar = await storeImageAsset(req.file, "devlog/avatars", req);
   }
 
   await req.user.save();

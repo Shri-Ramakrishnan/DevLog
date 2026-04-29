@@ -15,7 +15,7 @@ const BookmarksPage = () => {
     <div className="space-y-6">
       <div className="panel p-8">
         <p className="text-sm uppercase tracking-[0.35em] text-orange-300">Saved library</p>
-        <h1 className="mt-3 font-heading text-5xl text-white">Your bookmarked reads</h1>
+        <h1 className="mt-3 font-heading text-5xl section-title">Your bookmarked reads</h1>
       </div>
       {savedArticles.length === 0 ? (
         <EmptyState

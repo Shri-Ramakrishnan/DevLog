@@ -19,10 +19,10 @@ function App() {
 
   if (isBootstrapping) {
     return (
-      <div className="flex min-h-screen items-center justify-center bg-slate-950 text-white">
-        <div className="rounded-3xl border border-white/10 bg-white/5 px-8 py-6 text-center shadow-panel">
-          <p className="font-heading text-2xl">Loading DevLog</p>
-          <p className="mt-2 text-sm text-slate-300">Syncing your reading space...</p>
+      <div className="flex min-h-screen items-center justify-center px-4">
+        <div className="surface-subtle rounded-3xl border px-8 py-6 text-center shadow-panel">
+          <p className="font-heading text-2xl section-title">Loading DevLog</p>
+          <p className="mt-2 text-sm section-copy">Syncing your reading space...</p>
         </div>
       </div>
     );

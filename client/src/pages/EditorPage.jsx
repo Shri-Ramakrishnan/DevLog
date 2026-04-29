@@ -42,10 +42,10 @@ const EditorPage = () => {
     <div className="space-y-6">
       <div>
         <p className="text-sm uppercase tracking-[0.35em] text-orange-300">Writing Studio</p>
-        <h1 className="mt-3 font-heading text-5xl text-white">
+        <h1 className="mt-3 font-heading text-5xl section-title">
           {initialArticle ? "Refine your article" : "Start a new story"}
         </h1>
-        <p className="mt-3 max-w-3xl text-sm leading-7 text-slate-300">
+        <p className="mt-3 max-w-3xl text-sm leading-7 section-copy">
           Build with drafts, publish when ready, and shape your long-form writing with a focused editor.
         </p>
         {error ? <p className="mt-4 text-sm text-rose-300">{error}</p> : null}

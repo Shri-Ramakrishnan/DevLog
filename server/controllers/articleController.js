@@ -5,7 +5,7 @@ import Comment from "../models/Comment.js";
 import Follow from "../models/Follow.js";
 import Like from "../models/Like.js";
 import asyncHandler from "../utils/asyncHandler.js";
-import { uploadToCloudinary } from "../utils/cloudinary.js";
+import { storeImageAsset } from "../utils/imageStorage.js";
 
 const sanitizeTags = (tags = []) =>
   [...new Set(tags.map((tag) => String(tag).trim().toLowerCase()).filter(Boolean))];
@@ -41,32 +41,6 @@ const stripHtml = (html) =>
     .replace(/<[^>]+>/g, " ")
     .replace(/\s+/g, " ")
     .trim();
-
-const uploadCoverImageSafely = async (file) => {
-  if (!file) {
-    return { url: "", publicId: "" };
-  }
-
-  if (
-    !process.env.CLOUDINARY_CLOUD_NAME ||
-    !process.env.CLOUDINARY_API_KEY ||
-    !process.env.CLOUDINARY_API_SECRET
-  ) {
-    console.warn("Cover image upload skipped because Cloudinary env vars are missing.");
-    return { url: "", publicId: "" };
-  }
-
-  try {
-    const uploaded = await uploadToCloudinary(file.buffer, "devlog/articles");
-    return {
-      url: uploaded.secure_url,
-      publicId: uploaded.public_id,
-    };
-  } catch (error) {
-    console.error("Cover image upload failed:", error.message);
-    return { url: "", publicId: "" };
-  }
-};
 
 const createUniqueSlug = async (title, articleId) => {
   const baseSlug = slugify(title, { lower: true, strict: true }) || "article";
@@ -120,15 +94,22 @@ const articleQueryFromRequest = (req) => {
   const { tag, search, author, status = "published" } = req.query;
   const query = {};
 
-  if (status) {
-    query.status = status;
+  if (status === "draft") {
+    if (!req.user?._id) {
+      query.status = "published";
+    } else {
+      query.status = "draft";
+      query.author = author || req.user._id;
+    }
+  } else if (status) {
+    query.status = "published";
   }
 
   if (tag) {
     query.tags = tag.toLowerCase();
   }
 
-  if (author) {
+  if (author && !(status === "draft" && req.user?._id)) {
     query.author = author;
   }
 
@@ -144,10 +125,6 @@ const articleQueryFromRequest = (req) => {
 
 export const createArticle = async (req, res) => {
   try {
-    console.log("BODY:", req.body);
-    console.log("USER:", req.user);
-    console.log("POST /api/articles req.file:", req.file?.originalname || null);
-
     if (!req.user?._id) {
       return res.status(401).json({ message: "Authentication required." });
     }
@@ -171,7 +148,7 @@ export const createArticle = async (req, res) => {
     };
 
     if (req.file) {
-      coverImageData = await uploadCoverImageSafely(req.file);
+      coverImageData = await storeImageAsset(req.file, "devlog/articles", req);
     }
 
     const article = await Article.create({
@@ -205,10 +182,6 @@ export const createArticle = async (req, res) => {
 };
 
 export const updateArticle = asyncHandler(async (req, res) => {
-  console.log("BODY:", req.body);
-  console.log("USER:", req.user);
-  console.log("PUT /api/articles/:id req.file:", req.file?.originalname || null);
-
   if (!req.user?._id) {
     res.status(401);
     throw new Error("Authentication required.");
@@ -236,7 +209,7 @@ export const updateArticle = asyncHandler(async (req, res) => {
   }
 
   if (req.file) {
-    const coverImage = await uploadCoverImageSafely(req.file);
+    const coverImage = await storeImageAsset(req.file, "devlog/articles", req);
     if (coverImage.url) {
       article.coverImage = coverImage;
     }

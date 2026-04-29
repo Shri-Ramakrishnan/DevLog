@@ -14,7 +14,7 @@ const ProfileHeader = ({ profile, onFollow, canEdit = false, onEdit }) => (
           />
           <div>
             <h1 className="font-heading text-4xl text-[var(--text-primary)]">{profile.name}</h1>
-            <p className="mt-1 text-sm text-orange-200 dark:text-orange-300">@{profile.username}</p>
+            <p className="mt-1 text-sm accent-text">@{profile.username}</p>
           </div>
         </div>
 

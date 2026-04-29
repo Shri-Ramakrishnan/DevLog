@@ -20,8 +20,8 @@ const SignupPage = () => {
     <div className="flex min-h-screen items-center justify-center px-4 py-12">
       <div className="panel w-full max-w-2xl p-8">
         <p className="text-sm uppercase tracking-[0.35em] text-orange-300">Join the platform</p>
-        <h1 className="mt-4 font-heading text-5xl text-white">Create your DevLog identity</h1>
-        <p className="mt-3 text-sm leading-7 text-slate-300">
+        <h1 className="mt-4 font-heading text-5xl section-title">Create your DevLog identity</h1>
+        <p className="mt-3 text-sm leading-7 section-copy">
           Start writing, following builders, and curating a personal reading list built around craft.
         </p>
 
@@ -88,9 +88,9 @@ const SignupPage = () => {
           </button>
         </form>
 
-        <p className="mt-6 text-sm text-slate-400">
+        <p className="mt-6 text-sm section-copy-muted">
           Already have an account?{" "}
-          <Link to="/login" className="text-orange-200 hover:text-orange-100">
+          <Link to="/login" className="accent-text hover:opacity-80">
             Sign in
           </Link>
         </p>

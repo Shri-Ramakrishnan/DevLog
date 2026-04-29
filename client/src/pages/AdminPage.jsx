@@ -22,14 +22,14 @@ const AdminPage = () => {
     <div className="space-y-6">
       <div data-testid="admin-dashboard" className="panel p-8">
         <p className="text-sm uppercase tracking-[0.35em] text-orange-300">Moderation</p>
-        <h1 className="mt-3 font-heading text-5xl text-white">Admin console</h1>
+        <h1 className="mt-3 font-heading text-5xl section-title">Admin console</h1>
       </div>
 
       <section className="panel p-6">
-        <h2 className="font-heading text-3xl text-white">Users</h2>
+        <h2 className="font-heading text-3xl section-title">Users</h2>
         <div className="mt-4 overflow-x-auto">
-          <table className="min-w-full text-left text-sm text-slate-300">
-            <thead className="text-xs uppercase tracking-[0.2em] text-slate-500">
+          <table className="min-w-full text-left text-sm section-copy">
+            <thead className="text-xs uppercase tracking-[0.2em] section-copy-muted">
               <tr>
                 <th className="pb-3">User</th>
                 <th className="pb-3">Email</th>
@@ -40,7 +40,7 @@ const AdminPage = () => {
             </thead>
             <tbody>
               {data.users.map((user) => (
-                <tr key={user._id} className="border-t border-white/5">
+                <tr key={user._id} className="border-t" style={{ borderColor: "color-mix(in srgb, var(--border) 58%, transparent)" }}>
                   <td className="py-4">{user.name}</td>
                   <td className="py-4">{user.email}</td>
                   <td className="py-4">{user.role}</td>
@@ -65,13 +65,13 @@ const AdminPage = () => {
       </section>
 
       <section className="panel p-6">
-        <h2 className="font-heading text-3xl text-white">Articles</h2>
+        <h2 className="font-heading text-3xl section-title">Articles</h2>
         <div className="mt-4 space-y-3">
           {data.articles.map((article) => (
-            <div key={article._id} className="flex flex-col gap-3 rounded-2xl border border-white/5 bg-white/5 p-4 md:flex-row md:items-center md:justify-between">
+            <div key={article._id} className="surface-subtle flex flex-col gap-3 rounded-2xl border p-4 md:flex-row md:items-center md:justify-between">
               <div>
-                <p className="font-medium text-white">{article.title}</p>
-                <p className="text-sm text-slate-400">By {article.author?.name}</p>
+                <p className="font-medium section-title">{article.title}</p>
+                <p className="text-sm section-copy-muted">By {article.author?.name}</p>
               </div>
               <button
                 type="button"
@@ -89,13 +89,13 @@ const AdminPage = () => {
       </section>
 
       <section className="panel p-6">
-        <h2 className="font-heading text-3xl text-white">Comments</h2>
+        <h2 className="font-heading text-3xl section-title">Comments</h2>
         <div className="mt-4 space-y-3">
           {data.comments.map((comment) => (
-            <div key={comment._id} className="flex flex-col gap-3 rounded-2xl border border-white/5 bg-white/5 p-4 md:flex-row md:items-center md:justify-between">
+            <div key={comment._id} className="surface-subtle flex flex-col gap-3 rounded-2xl border p-4 md:flex-row md:items-center md:justify-between">
               <div>
-                <p className="text-sm leading-7 text-slate-200">{comment.content}</p>
-                <p className="mt-2 text-xs text-slate-400">By {comment.author?.name}</p>
+                <p className="text-sm leading-7 section-copy">{comment.content}</p>
+                <p className="mt-2 text-xs section-copy-muted">By {comment.author?.name}</p>
               </div>
               <button
                 type="button"

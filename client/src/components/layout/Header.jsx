@@ -1,4 +1,4 @@
-import { Bell, Bookmark, Moon, PenSquare, Search, Sun, UserCircle2 } from "lucide-react";
+import { Bell, Bookmark, Moon, PenSquare, Search, Shield, Sun, UserCircle2 } from "lucide-react";
 import { Link, NavLink, useNavigate } from "react-router-dom";
 import { useAuthStore } from "../../store/authStore";
 import { useNotificationStore } from "../../store/notificationStore";
@@ -59,6 +59,11 @@ const Header = () => {
                   </span>
                 ) : null}
               </NavLink>
+              {user.role === "admin" ? (
+                <NavLink to="/admin" data-testid="nav-admin" className="btn-ghost" aria-label="Admin console">
+                  <Shield size={18} />
+                </NavLink>
+              ) : null}
               <NavLink to={`/u/${user.username}`} data-testid="nav-profile" className="btn-ghost">
                 <UserCircle2 size={18} />
               </NavLink>

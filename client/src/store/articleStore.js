@@ -74,8 +74,13 @@ export const useArticleStore = create((set, get) => ({
     await deleteArticleRequest(articleId);
     set((state) => ({
       feed: state.feed.filter((item) => item._id !== articleId),
+      trending: state.trending.filter((item) => item._id !== articleId),
       myArticles: state.myArticles.filter((item) => item._id !== articleId),
       savedArticles: state.savedArticles.filter((item) => item._id !== articleId),
+      currentArticle:
+        state.currentArticle?._id === articleId ? null : state.currentArticle,
+      comments:
+        state.currentArticle?._id === articleId ? [] : state.comments,
     }));
   },
   toggleLike: async (articleId) => {

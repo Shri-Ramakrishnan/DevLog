@@ -19,11 +19,11 @@ const SearchPage = () => {
     <div className="space-y-6">
       <div className="panel p-8">
         <p className="text-sm uppercase tracking-[0.35em] text-orange-300">Discovery</p>
-        <h1 className="mt-3 font-heading text-5xl text-white">Search the knowledge graph</h1>
-        <div className="mt-6 flex items-center gap-3 rounded-3xl border border-white/10 bg-slate-950/80 px-4 py-3">
-          <Search className="text-slate-400" size={18} />
+        <h1 className="mt-3 font-heading text-5xl section-title">Search the knowledge graph</h1>
+        <div className="surface-subtle mt-6 flex items-center gap-3 rounded-3xl border px-4 py-3">
+          <Search className="section-copy" size={18} />
           <input
-            className="w-full bg-transparent text-sm text-white outline-none"
+            className="w-full bg-transparent text-sm section-title outline-none"
             placeholder="Search by title or tag"
             value={query}
             onChange={(event) => setQuery(event.target.value)}

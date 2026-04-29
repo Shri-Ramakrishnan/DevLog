@@ -25,21 +25,29 @@ const ProfilePage = () => {
   const [isEditing, setIsEditing] = useState(false);
   const [updating, setUpdating] = useState(false);
   const [error, setError] = useState(null);
+  const [loadError, setLoadError] = useState("");
   const [form, setForm] = useState({ name: "", bio: "", avatar: null });
 
   const isOwnProfile = currentUser?.username === username;
 
   useEffect(() => {
     const load = async () => {
-      if (isOwnProfile) {
-        const response = await fetchCurrentProfile();
-        setData(response);
-        setForm({ name: response.profile.name, bio: response.profile.bio || "", avatar: null });
-        return;
-      }
+      setLoadError("");
 
-      const response = await fetchProfile(username);
-      setData(response);
+      try {
+        if (isOwnProfile) {
+          const response = await fetchCurrentProfile();
+          setData(response);
+          setForm({ name: response.profile.name, bio: response.profile.bio || "", avatar: null });
+          return;
+        }
+
+        const response = await fetchProfile(username);
+        setData(response);
+      } catch (requestError) {
+        setData(null);
+        setLoadError(requestError.response?.data?.message || "Unable to load this profile right now.");
+      }
     };
 
     load();
@@ -53,8 +61,12 @@ const ProfilePage = () => {
     return data.following;
   }, [activeTab, data, isOwnProfile]);
 
+  if (loadError) {
+    return <div className="panel p-8 text-rose-300">{loadError}</div>;
+  }
+
   if (!data) {
-    return <div className="panel p-8 text-slate-300">Loading profile...</div>;
+    return <div className="panel p-8 section-copy">Loading profile...</div>;
   }
 
   return (
@@ -84,7 +96,7 @@ const ProfilePage = () => {
           {visibleItems.map((person) => (
             <div key={person._id} className="panel p-5">
               <p className="font-heading text-2xl text-[var(--text-primary)]">{person.name}</p>
-              <p className="mt-2 text-sm text-orange-200 dark:text-orange-300">@{person.username}</p>
+              <p className="mt-2 text-sm accent-text">@{person.username}</p>
             </div>
           ))}
         </div>

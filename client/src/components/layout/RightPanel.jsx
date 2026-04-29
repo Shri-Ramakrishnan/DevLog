@@ -1,7 +1,7 @@
 import { Link } from "react-router-dom";
 
 const RightPanel = ({ trending = [] }) => (
-  <aside className="hidden space-y-6 xl:block">
+  <aside className="hidden w-full max-w-[20rem] justify-self-end space-y-6 xl:block">
     <div className="panel p-5">
       <h3 className="font-heading text-2xl section-title">Trending right now</h3>
       <div className="mt-4 space-y-4">

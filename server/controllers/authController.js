@@ -15,6 +15,12 @@ const refreshCookieOptions = {
   path: "/api/auth",
 };
 
+const unauthenticatedPayload = {
+  accessToken: null,
+  refreshToken: null,
+  user: null,
+};
+
 const buildAuthPayload = async (user) => {
   const durationConfig = process.env.JWT_REFRESH_EXPIRES_IN || "7d";
   const durationMs = durationConfig.endsWith("d")
@@ -102,24 +108,39 @@ export const refresh = asyncHandler(async (req, res) => {
   const incomingToken = req.cookies.refreshToken || req.body.refreshToken;
 
   if (!incomingToken) {
-    res.status(401);
-    throw new Error("Refresh token is required.");
+    res.clearCookie("refreshToken", refreshCookieOptions);
+    res.json(unauthenticatedPayload);
+    return;
   }
 
-  const decoded = verifyRefreshToken(incomingToken);
+  let decoded;
+
+  try {
+    decoded = verifyRefreshToken(incomingToken);
+  } catch (error) {
+    res.clearCookie("refreshToken", refreshCookieOptions);
+    res.json(unauthenticatedPayload);
+    return;
+  }
+
   const tokenDoc = await RefreshToken.findOne({ _id: decoded.tokenId, token: incomingToken }).populate(
     "user"
   );
 
   if (!tokenDoc || tokenDoc.expiresAt < new Date()) {
-    res.status(401);
-    throw new Error("Refresh token is invalid or expired.");
+    if (tokenDoc?._id) {
+      await RefreshToken.findByIdAndDelete(tokenDoc._id);
+    }
+    res.clearCookie("refreshToken", refreshCookieOptions);
+    res.json(unauthenticatedPayload);
+    return;
   }
 
   if (!tokenDoc.user || tokenDoc.user.isBanned) {
     await RefreshToken.findByIdAndDelete(tokenDoc._id);
-    res.status(401);
-    throw new Error("Account is unavailable.");
+    res.clearCookie("refreshToken", refreshCookieOptions);
+    res.json(unauthenticatedPayload);
+    return;
   }
 
   await RefreshToken.findByIdAndDelete(tokenDoc._id);

@@ -1,8 +1,22 @@
 import axios from "axios";
 import { useAuthStore } from "../store/authStore";
 
-const rawApiUrl = (import.meta.env.VITE_API_URL || "http://localhost:5000").replace(/\/+$/, "");
-const apiBaseUrl = rawApiUrl.endsWith("/api") ? rawApiUrl : `${rawApiUrl}/api`;
+const resolveApiBaseUrl = () => {
+  const configuredApiUrl = import.meta.env.VITE_API_URL?.trim();
+
+  if (configuredApiUrl) {
+    const normalizedApiUrl = configuredApiUrl.replace(/\/+$/, "");
+    return normalizedApiUrl.endsWith("/api") ? normalizedApiUrl : `${normalizedApiUrl}/api`;
+  }
+
+  if (typeof window !== "undefined") {
+    return `${window.location.origin}/api`;
+  }
+
+  return "http://localhost:5000/api";
+};
+
+const apiBaseUrl = resolveApiBaseUrl();
 
 const api = axios.create({
   baseURL: apiBaseUrl,
@@ -49,6 +63,10 @@ api.interceptors.response.use(
       return new Promise((resolve, reject) => {
         pendingQueue.push({ resolve, reject });
       }).then((token) => {
+        if (!token) {
+          return Promise.reject(error);
+        }
+        originalRequest.headers = originalRequest.headers || {};
         originalRequest.headers.Authorization = `Bearer ${token}`;
         return api(originalRequest);
       });
@@ -64,8 +82,14 @@ api.interceptors.response.use(
         { withCredentials: true }
       );
       const token = response.data.accessToken;
+      if (!token) {
+        useAuthStore.getState().clearSession();
+        flushQueue(error, null);
+        return Promise.reject(error);
+      }
       useAuthStore.getState().setSession(response.data);
       flushQueue(null, token);
+      originalRequest.headers = originalRequest.headers || {};
       originalRequest.headers.Authorization = `Bearer ${token}`;
       return api(originalRequest);
     } catch (refreshError) {

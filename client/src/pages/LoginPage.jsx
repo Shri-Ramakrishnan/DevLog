@@ -14,8 +14,8 @@ const LoginPage = () => {
     <div className="flex min-h-screen items-center justify-center px-4 py-12">
       <div className="panel w-full max-w-xl p-8">
         <p className="text-sm uppercase tracking-[0.35em] text-orange-300">Welcome back</p>
-        <h1 className="mt-4 font-heading text-5xl text-white">Sign in to DevLog</h1>
-        <p className="mt-3 text-sm leading-7 text-slate-300">
+        <h1 className="mt-4 font-heading text-5xl section-title">Sign in to DevLog</h1>
+        <p className="mt-3 text-sm leading-7 section-copy">
           Pick up your drafts, bookmarks, and reading history right where you left them.
         </p>
 
@@ -64,9 +64,9 @@ const LoginPage = () => {
           </button>
         </form>
 
-        <p className="mt-6 text-sm text-slate-400">
+        <p className="mt-6 text-sm section-copy-muted">
           New here?{" "}
-          <Link to="/signup" className="text-orange-200 hover:text-orange-100">
+          <Link to="/signup" className="accent-text hover:opacity-80">
             Create an account
           </Link>
         </p>

@@ -22,7 +22,7 @@ const NotificationsPage = () => {
       <div className="panel flex flex-col gap-4 p-8 md:flex-row md:items-center md:justify-between">
         <div>
           <p className="text-sm uppercase tracking-[0.35em] text-orange-300">Inbox</p>
-          <h1 className="mt-3 font-heading text-5xl text-white">Your notifications</h1>
+          <h1 className="mt-3 font-heading text-5xl section-title">Your notifications</h1>
         </div>
         <button type="button" className="btn-secondary" onClick={markAllRead}>
           Mark all as read
@@ -35,20 +35,20 @@ const NotificationsPage = () => {
             key={notification._id}
             className={`panel p-5 ${notification.isRead ? "opacity-70" : "border-orange-400/20"}`}
           >
-            <p className="text-sm leading-7 text-slate-200">
-              <span className="font-medium text-white">{notification.actor?.name}</span>{" "}
+            <p className="text-sm leading-7 section-copy">
+              <span className="font-medium section-title">{notification.actor?.name}</span>{" "}
               {notificationCopy[notification.type]}
               {notification.article ? (
                 <>
                   {" "}
                   on{" "}
-                  <Link to={`/article/${notification.article.slug}`} className="text-orange-200">
+                  <Link to={`/article/${notification.article.slug}`} className="accent-text">
                     {notification.article.title}
                   </Link>
                 </>
               ) : null}
             </p>
-            <p className="mt-2 text-xs text-slate-400">
+            <p className="mt-2 text-xs section-copy-muted">
               {new Date(notification.createdAt).toLocaleString()}
             </p>
           </div>

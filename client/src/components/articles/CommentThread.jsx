@@ -16,11 +16,11 @@ const CommentItem = ({ comment, replies, articleId, level = 0 }) => {
   const canManage = user && (user._id === comment.author?._id || user.role === "admin");
 
   return (
-    <div className={`rounded-3xl border border-white/10 bg-white/5 p-4 ${level > 0 ? "ml-6 mt-4" : ""}`}>
+    <div className={`surface-subtle rounded-3xl border p-4 ${level > 0 ? "ml-6 mt-4" : ""}`}>
       <div className="flex items-start justify-between gap-3">
         <div>
-          <p className="font-medium text-white">{comment.author?.name}</p>
-          <p className="text-xs text-slate-400">
+          <p className="font-medium section-title">{comment.author?.name}</p>
+          <p className="text-xs section-copy-muted">
             @{comment.author?.username} · {new Date(comment.createdAt).toLocaleString()}
           </p>
         </div>
@@ -60,7 +60,7 @@ const CommentItem = ({ comment, replies, articleId, level = 0 }) => {
           </div>
         </div>
       ) : (
-        <p className="mt-4 whitespace-pre-wrap text-sm leading-7 text-slate-200">{comment.content}</p>
+        <p className="mt-4 whitespace-pre-wrap text-sm leading-7 section-copy">{comment.content}</p>
       )}
 
       {user ? (
@@ -139,7 +139,7 @@ const CommentThread = ({ comments = [], articleId }) => {
   return (
     <div className="space-y-5">
       <div className="panel p-6">
-        <h3 className="font-heading text-3xl text-white">Discussion</h3>
+        <h3 className="font-heading text-3xl section-title">Discussion</h3>
         {user ? (
           <div className="mt-4 space-y-3">
             <textarea
@@ -161,7 +161,7 @@ const CommentThread = ({ comments = [], articleId }) => {
             </button>
           </div>
         ) : (
-          <p className="mt-3 text-sm text-slate-400">Log in to join the conversation.</p>
+          <p className="mt-3 text-sm section-copy-muted">Log in to join the conversation.</p>
         )}
       </div>
 

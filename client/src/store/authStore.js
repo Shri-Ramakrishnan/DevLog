@@ -24,6 +24,10 @@ export const useAuthStore = create(
 
           if (!token) {
             const refreshData = await refreshRequest();
+            if (!refreshData?.accessToken) {
+              set({ user: null, accessToken: null, isBootstrapping: false });
+              return null;
+            }
             token = refreshData.accessToken;
             set({ user: refreshData.user, accessToken: refreshData.accessToken });
           }
