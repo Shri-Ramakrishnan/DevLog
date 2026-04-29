@@ -5,7 +5,6 @@ const links = [
   { to: "/", label: "Home Feed", icon: House },
   { to: "/search", label: "Discover", icon: Compass },
   { to: "/editor", label: "Write", icon: PlusCircle },
-  { to: "/?sort=trending", label: "Trending", icon: Flame },
 ];
 
 const Sidebar = () => (
