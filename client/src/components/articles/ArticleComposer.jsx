@@ -94,6 +94,7 @@ const ArticleComposer = ({ initialArticle, onSubmit, isSaving }) => {
                 value={status}
                 onChange={(event) => setStatus(event.target.value)}
               >
+                <option value="draft">Draft</option>
                 <option value="published">Published</option>
               </select>
             </div>
@@ -106,7 +107,7 @@ const ArticleComposer = ({ initialArticle, onSubmit, isSaving }) => {
                 className="btn-primary"
                 onClick={() => handleSubmit(status)}
               >
-                {isSaving ? "Saving..." : status === "published" ? "Publish article" : "Save draft"}
+                {isSaving ? "Saving..." : status === "published" ? "Publish Article" : "Save Draft"}
               </button>
               <button
                 data-testid="article-save-draft"
